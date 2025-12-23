@@ -1,20 +1,18 @@
 <?php
-require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../src/controllers/ProductController.php';
 
-$controller = new ProductController();
-
-// Handle adding product from modal
+require_once __DIR__ . '/../src/controllers/TrangChuController.php';
+$controller = new TrangChuController();
+// Xử lý thêm sản phẩm mới
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
     $controller->store();
 }
 
-// Handle updating product from edit modal
+// Xử lý cập nhật sản phẩm
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_product'])) {
-    $controller->update((int) ($_POST['id'] ?? 0));
+    $controller->update();
 }
-
 $products = $controller->list();
+$nccList = $controller->nhacungcapList();
 
 ?>
 <!doctype html>
@@ -94,6 +92,9 @@ $products = $controller->list();
                                                 <th>Tên sản phẩm</th>
                                                 <th>Số lượng</th>
                                                 <th>Giá bán</th>
+                                                <th>Nhà cung cấp</th>
+                                                <th>Địa chỉ NCC</th>
+                                                <th>Điện thoại NCC</th>
                                                 <th>Hành động</th>
                                             </tr>
                                         </thead>
@@ -101,32 +102,35 @@ $products = $controller->list();
                                             <?php if (!empty($products)): ?>
                                                 <?php foreach ($products as $p): ?>
                                                     <tr>
-                                                        <td><?php echo htmlspecialchars($p['id']); ?></td>
-                                                        <td><?php echo htmlspecialchars($p['name']); ?></td>
-                                                        <td><?php echo htmlspecialchars($p['quantity']); ?></td>
-                                                        <td><?php echo htmlspecialchars(number_format((int) $p['price'])); ?> VND
+                                                        <td><?php echo htmlspecialchars($p['masp']); ?></td>
+                                                        <td><?php echo htmlspecialchars($p['tensp']); ?></td>
+                                                        <td><?php echo htmlspecialchars($p['soluong']); ?></td>
+                                                        <td><?php echo htmlspecialchars(number_format((int) $p['gia'])); ?> VND
                                                         </td>
+                                                        <td><?php echo htmlspecialchars($p['tenncc'] ?? ''); ?></td>
+                                                        <td><?php echo htmlspecialchars($p['diachi'] ?? ''); ?></td>
+                                                        <td><?php echo htmlspecialchars($p['dienthoai'] ?? ''); ?></td>
                                                         <td>
-                                                            <button type="button"
-                                                                class="btn btn-sm btn-outline-primary me-1 edit-product-btn"
+                                                            <button type="button" class="btn btn-sm btn-warning"
                                                                 data-bs-toggle="modal" data-bs-target="#editProductModal"
-                                                                data-id="<?php echo htmlspecialchars($p['id']); ?>"
-                                                                data-name="<?php echo htmlspecialchars($p['name']); ?>"
-                                                                data-quantity="<?php echo htmlspecialchars($p['quantity']); ?>"
-                                                                data-price="<?php echo htmlspecialchars($p['price']); ?>">
+                                                                data-masp="<?php echo $p['masp']; ?>"
+                                                                data-tensp="<?php echo htmlspecialchars($p['tensp']); ?>"
+                                                                data-gia="<?php echo $p['gia']; ?>"
+                                                                data-soluong="<?php echo $p['soluong']; ?>"
+                                                                data-mancc="<?php echo $p['mancc']; ?>">
                                                                 <i class="bi bi-pencil"></i> Sửa
                                                             </button>
-                                                            <a href="delete_product.php?id=<?php echo htmlspecialchars($p['id']); ?>"
-                                                                class="btn btn-sm btn-outline-danger"
-                                                                onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
-                                                                <i class="bi bi-trash"></i> Xóa
+                                                            <a href="delete_product.php?id=<?php echo $p['masp']; ?>"
+                                                                class="btn btn-sm btn-danger"
+                                                                onclick="return confirm('Bạn chắc chắn muốn xoá?')">
+                                                                <i class="bi bi-trash"></i> Xoá
                                                             </a>
                                                         </td>
                                                     </tr>
                                                 <?php endforeach; ?>
                                             <?php else: ?>
                                                 <tr>
-                                                    <td colspan="5" class="text-center text-muted">Không có sản phẩm nào
+                                                    <td colspan="8" class="text-center text-muted">Không có sản phẩm nào
                                                     </td>
                                                 </tr>
                                             <?php endif; ?>

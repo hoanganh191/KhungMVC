@@ -1,12 +1,12 @@
 <?php
-require_once __DIR__ . '/../src/controllers/ProductController.php';
+require_once __DIR__ . '/../src/controllers/TrangChuController.php';
 
-$controller = new ProductController();
+$controller = new TrangChuController();
 
-$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
-if (!$id) {
+$masp = isset($_GET['id']) ? (int) $_GET['id'] : null;
+if (!$masp) {
     header('Location: ./index.php');
     exit;
 }
 
-$controller->delete($id); // delete method redirects back to index
+$controller->delete($masp);

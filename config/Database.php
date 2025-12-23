@@ -4,7 +4,7 @@ class Database
     private $servername = "localhost";
     private $username = "root";
     private $password = "123";
-    private $dbname = "ql_sanpham";
+    private $dbname = "ktra";
     private $debug = true;
     public $connect;
 
